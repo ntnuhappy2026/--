@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>解憂雜貨店｜心靈小棧</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8e3d3;--paper:#fff7f0;--ink:#5a4132;--soft:#8a6f5c;--peach:#efbfa0;--butter:#ecd2a8;--sage:#cfc09a;--lilac:#f2bfa9;--deep:#8a5a3c;--chipink:#4a3426;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#2f231d;--paper:#3e2f26;--ink:#fbeadf;--soft:#dcc3b0;--deep:#9a6340}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.9;font-size:17px}
+main{max-width:680px;margin:0 auto;padding:28px 22px 56px}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.brand{display:inline-flex;align-items:center;gap:10px;background:var(--paper);padding:7px 18px 7px 9px;border-radius:999px;font-size:15px}
+.dot{width:30px;height:30px;border-radius:50%;background:var(--sage);display:grid;place-items:center}
+.hero{margin-top:30px;background:var(--paper);border-radius:44px 44px 44px 14px;padding:34px 28px;box-shadow:0 10px 0 var(--peach)}
+h1{margin:0 0 12px;font-size:clamp(28px,7vw,40px);line-height:1.4;font-weight:400}
+.hero p{margin:0;color:var(--soft)}
+form{margin-top:36px;background:var(--paper);border-radius:32px;padding:28px 24px}
+label,.lbl{display:block;font-size:18px;margin:0 0 8px}
+.hint{display:block;font-size:14px;color:var(--soft);margin:-4px 0 10px}
+textarea,input[type=email]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid transparent;border-radius:20px;padding:14px 16px}
+textarea{min-height:190px;resize:vertical}
+textarea:focus,input[type=email]:focus{border-color:var(--deep);outline:none}
+.field{margin-bottom:26px}
+.count{text-align:right;font-size:13px;color:var(--soft)}
+.radios{display:flex;flex-wrap:wrap;gap:8px 24px}
+.radios label{display:inline-flex;align-items:center;gap:8px;font-size:16px;margin:0;cursor:pointer}
+.radios input{accent-color:var(--deep);width:18px;height:18px;margin:0}
+fieldset.field{border:0;padding:0;min-width:0}
+fieldset.field legend{padding:0}
+.small{font-size:14px;color:var(--soft);margin:10px 0 0}
+.hp{position:absolute;left:-9999px}
+button{font:inherit;background:var(--deep);color:#fffaf7;border:0;border-radius:999px;padding:15px 34px;cursor:pointer;transition:transform .15s}
+button:hover{transform:translateY(-2px)}
+button:disabled{opacity:.6;cursor:wait;transform:none}
+.msg{margin:16px 0 0;min-height:1.6em;font-size:15px}
+.err{color:#b3413a}
+.done{display:none;margin-top:36px;background:var(--paper);border-radius:32px;padding:36px 28px;text-align:center}
+.done h2{margin:0 0 8px;font-size:26px;font-weight:400}
+.done p{margin:0;color:var(--soft)}
+.care{margin-top:28px;font-size:14px;color:var(--soft);background:var(--paper);border-radius:22px;padding:16px 20px}
+.care b{font-weight:400;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><span class="dot" aria-hidden="true">☺</span>NTNUSCC｜解憂雜貨店</div>
+
+  <div class="hero">
+    <h1>解憂雜貨店</h1>
+    <p>把心裡的事，寫成一封信吧。不用寫得完整，也不用有結論，想到什麼就寫什麼。我們會用電子信件回覆你。</p>
+  </div>
+
+  <form id="f" novalidate>
+    <div class="field">
+      <label for="msg">想說的話</label>
+      <span class="hint">課業、人際、感情、未來，或只是今天的心情，都可以。</span>
+      <textarea id="msg" maxlength="3000" required></textarea>
+      <div class="count"><span id="n">0</span> / 3000</div>
+    </div>
+
+    <fieldset class="field">
+      <legend class="lbl">你希望我們怎麼回應？</legend>
+      <span class="hint">選填，選一個就好。</span>
+      <div class="radios">
+        <label><input type="radio" name="mood" value="想聽聽你們的回覆"> 想聽聽你們的回覆</label>
+        <label><input type="radio" name="mood" value="只想被聽見"> 只想被聽見</label>
+        <label><input type="radio" name="mood" value="我也不確定"> 我也不確定</label>
+      </div>
+      <p class="small">選擇「我也不確定」的話，我們會以 IG 限時動態回覆的方式回覆你～</p>
+    </fieldset>
+
+    <div class="field">
+      <label for="em">回信的電子信箱</label>
+      <span class="hint">想收到回信才需要填，在收到後會透過信箱回覆你～</span>
+      <input id="em" type="email" autocomplete="email" placeholder="example@gmail.com">
+    </div>
+
+    <input class="hp" id="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button id="go" type="submit">送出這封信</button>
+    <p class="msg" id="status" role="status"></p>
+  </form>
+
+  <div class="done" id="done" role="status">
+    <h2>信已經寄出了</h2>
+    <p>謝謝你願意說出來。我們會好好讀，並盡快回覆你。</p>
+  </div>
+
+  <p class="care"><b>如果現在很難受：</b>解憂雜貨店以信件回覆，無法即時回應。需要立即的協助，可以撥打 1925 安心專線、1995 生命線或 1980 張老師。</p>
+</main>
+
+<script>
+// 把 Google Apps Script 部署後的網址貼在引號內
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbw4SKzA4AQZhI-eFHiNwKDwlUp5qMmGFC7BOrwmT7Os7JyUy2ncSWj0QJ1y8CsPRUyh/exec";
+
+const f = document.getElementById("f"), msg = document.getElementById("msg"),
+      st = document.getElementById("status"), go = document.getElementById("go");
+msg.addEventListener("input", () => document.getElementById("n").textContent = msg.value.length);
+
+f.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  st.className = "msg"; st.textContent = "";
+  if (document.getElementById("hp").value) return;
+  const text = msg.value.trim();
+  if (!text) { st.className = "msg err"; st.textContent = "請先寫下你想說的話。"; msg.focus(); return; }
+  const em = document.getElementById("em");
+  if (em.value && !em.checkValidity()) { st.className = "msg err"; st.textContent = "信箱格式好像不太對，請再檢查一下。"; em.focus(); return; }
+  if (!ENDPOINT) { st.className = "msg err"; st.textContent = "目前無法送出，請稍後再試。"; return; }
+  go.disabled = true; st.textContent = "正在送出…";
+  const mood = (f.querySelector("input[name=mood]:checked") || {}).value || "";
+  try {
+    await fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body: JSON.stringify({ message: text, mood: mood, email: em.value.trim() }) });
+    f.style.display = "none";
+    document.getElementById("done").style.display = "block";
+    window.scrollTo({top: 0, behavior: "smooth"});
+  } catch (err) {
+    go.disabled = false; st.className = "msg err"; st.textContent = "送出失敗，請檢查網路後再試一次。";
+  }
+});
+</script>
+</body>
+</html>
